@@ -1,9 +1,0 @@
-{
-  "outcome": "needs_help",
-  "templateType": "both",
-  "deployVerified": true,
-  "endpoint": "http://127.0.0.1:21434/api/tags",
-  "httpStatus": 200,
-  "question": "Please approve the Monk cleanup/delete approvals for monk-ollama/example, monk-ollama/stack, and monk-ollama/stack-local so the verified local workloads and their runtime volumes can be removed.",
-  "summary": "Generated monk/MANIFEST, monk/ollama.yaml, monk/ollama-example.yaml, and monk/ollama-stack.yaml. Verified component example monk-ollama/example deployed locally as a ready runnable. Verified standalone stack monk-ollama/stack deployed locally as a ready private runnable. Verified local flavor monk-ollama/stack-local deployed locally as a ready runnable and returned HTTP 200 from /api/tags with {\"models\":[]}. Cleanup was attempted with Monk delete for monk-ollama/example, but the required dashboard approval timed out; the remaining verified workloads still need approved cleanup."
-}
