@@ -1,0 +1,7 @@
+REPO monk-ollama
+
+LOAD ollama.yaml
+LOAD ollama-example.yaml
+LOAD ollama-stack.yaml
+
+ENTRY monk-ollama/stack-local

@@ -1,0 +1,19 @@
+namespace: monk-ollama
+
+example:
+  defines: runnable
+  inherits: monk-ollama/ollama
+  metadata:
+    name: Ollama Component Example
+    description: Minimal composition example proving the reusable Ollama component can be inherited and run.
+    tags: ai,llm,example,component
+    website: https://ollama.com/
+    source: https://github.com/ollama/ollama
+    publisher: monk.io
+  services:
+    api:
+      container: ollama
+      port: 11434
+      protocol: tcp
+      publish: false
+      description: Private example Ollama API service available to composed workloads.

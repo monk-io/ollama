@@ -1,0 +1,67 @@
+namespace: monk-ollama
+
+ollama:
+  defines: runnable
+  metadata:
+    name: Ollama Component
+    description: Persistent Ollama model-serving runtime for composing AI, RAG, and agent stacks.
+    tags: ai,llm,model-server,component
+    website: https://ollama.com/
+    source: https://github.com/ollama/ollama
+    publisher: monk.io
+  variables:
+    image-tag:
+      type: string
+      value: latest
+      description: Docker image tag for the public docker.io/ollama/ollama image.
+    ollama-host:
+      type: string
+      env: OLLAMA_HOST
+      value: 0.0.0.0:11434
+      description: Address and port Ollama binds inside the container.
+    models-path:
+      type: string
+      env: OLLAMA_MODELS
+      value: /root/.ollama/models
+      description: Directory where Ollama stores downloaded model blobs inside the persistent volume.
+    keep-alive:
+      type: string
+      env: OLLAMA_KEEP_ALIVE
+      value: 5m
+      description: Duration Ollama keeps loaded models resident after use.
+  containers:
+    ollama:
+      image: docker.io/ollama/ollama
+      image-tag: <- $image-tag
+      paths:
+        - <- `${volume-path}/ollama:/root/.ollama`
+  services:
+    api:
+      container: ollama
+      port: 11434
+      protocol: tcp
+      publish: false
+      description: Private Ollama HTTP and OpenAI-compatible API service for connected workloads.
+ollama-local:
+  defines: runnable
+  inherits: monk-ollama/ollama
+  metadata:
+    name: Ollama Local Endpoint
+    description: Local development flavor of Ollama that publishes a host port for external HTTP checks.
+    tags: ai,llm,model-server,local
+    website: https://ollama.com/
+    source: https://github.com/ollama/ollama
+    publisher: monk.io
+  variables:
+    http-port:
+      type: int
+      value: 21434
+      description: Non-privileged host port used only for local development and verification.
+  services:
+    api:
+      container: ollama
+      port: 11434
+      host-port: <- $http-port
+      protocol: tcp
+      publish: false
+      description: Locally published Ollama API endpoint for smoke tests and local clients.
