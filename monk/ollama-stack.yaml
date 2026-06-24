@@ -1,0 +1,43 @@
+namespace: monk-ollama
+
+stack:
+  defines: runnable
+  inherits: monk-ollama/ollama
+  metadata:
+    name: Ollama Standalone Stack
+    description: Production-oriented standalone Ollama stack with persistent model cache and no public exposure by default.
+    tags: ai,llm,model-server,standalone
+    website: https://ollama.com/
+    source: https://github.com/ollama/ollama
+    publisher: monk.io
+  services:
+    api:
+      container: ollama
+      port: 11434
+      protocol: tcp
+      publish: false
+      description: Private production Ollama API service for connected workloads.
+
+stack-local:
+  defines: runnable
+  inherits: monk-ollama/ollama
+  metadata:
+    name: Ollama Local Standalone Stack
+    description: Local verification flavor of the standalone Ollama stack that publishes a host port.
+    tags: ai,llm,model-server,standalone,local
+    website: https://ollama.com/
+    source: https://github.com/ollama/ollama
+    publisher: monk.io
+  variables:
+    http-port:
+      type: int
+      value: 21434
+      description: Non-privileged host port used only for local standalone verification.
+  services:
+    api:
+      container: ollama
+      port: 11434
+      host-port: <- $http-port
+      protocol: tcp
+      publish: false
+      description: Locally published standalone Ollama API endpoint for smoke tests and local clients.
